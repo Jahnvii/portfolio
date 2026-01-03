@@ -4,35 +4,32 @@ import { GraduationCap } from 'lucide-react';
 
 const Education = () => {
   return (
-    <section id="education" className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-950/30">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-white mb-8 text-center">
+    <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-950/30">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="text-4xl font-bold text-white mb-12">
           Education
         </h2>
         
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {educationData.map((edu) => (
             <div
               key={edu.id}
-              className="relative bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 backdrop-blur-sm rounded-lg p-5 hover:scale-[1.01] transition-all duration-300 overflow-hidden group"
+              className="bg-gray-900/40 border border-gray-800 backdrop-blur-sm rounded-lg p-6 hover:border-gray-700 transition-all duration-300"
             >
-              {/* Background decoration */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
-              
-              <div className="relative flex items-start gap-4">
-                <div className="p-2 bg-blue-500/10 rounded-lg border border-blue-500/20">
-                  <GraduationCap className="text-blue-400" size={20} />
+              <div className="flex items-start gap-4">
+                <div className="p-2.5 bg-gray-800/50 rounded-lg">
+                  <GraduationCap className="text-gray-400" size={24} />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-white text-lg font-semibold mb-1">
+                  <h3 className="text-white text-xl font-semibold mb-2">
                     {edu.degree}
                   </h3>
-                  <p className="text-blue-400 text-sm mb-2">
+                  <p className="text-gray-400 text-base mb-3">
                     {edu.institution}
                   </p>
                   <p className="text-gray-300 text-sm">{edu.description}</p>
                 </div>
-                <span className="text-gray-400 text-xs">{edu.period}</span>
+                <span className="text-gray-500 text-sm">{edu.period}</span>
               </div>
             </div>
           ))}
