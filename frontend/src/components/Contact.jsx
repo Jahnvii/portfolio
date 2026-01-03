@@ -3,7 +3,6 @@ import { Send } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
 import { useToast } from '../hooks/use-toast';
 
 const Contact = () => {
@@ -39,25 +38,27 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-4xl font-bold text-white mb-4 text-center">
+        <h2 className="text-3xl font-bold text-white mb-3 text-center">
           Get In Touch
         </h2>
-        <p className="text-gray-400 text-center mb-12">
+        <p className="text-gray-400 text-center mb-8 text-sm">
           Have a question or want to work together? Feel free to reach out.
         </p>
         
-        <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-white">Send me a message</CardTitle>
-            <CardDescription className="text-gray-400">
+        <div className="relative bg-gradient-to-br from-teal-500/10 to-cyan-500/10 border border-teal-500/20 backdrop-blur-sm rounded-lg p-6 overflow-hidden group">
+          {/* Background decoration */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+          
+          <div className="relative">
+            <h3 className="text-white text-lg font-semibold mb-2">Send me a message</h3>
+            <p className="text-gray-400 text-sm mb-5">
               Fill out the form below and I'll get back to you as soon as possible.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </p>
+            
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <label htmlFor="name" className="text-sm text-gray-300">
                   Name *
                 </label>
@@ -69,11 +70,11 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-sky-400"
+                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400"
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <label htmlFor="email" className="text-sm text-gray-300">
                   Email *
                 </label>
@@ -85,11 +86,11 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-sky-400"
+                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400"
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <label htmlFor="subject" className="text-sm text-gray-300">
                   Subject *
                 </label>
@@ -101,11 +102,11 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-sky-400"
+                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400"
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <label htmlFor="message" className="text-sm text-gray-300">
                   Message *
                 </label>
@@ -116,22 +117,22 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  rows={5}
-                  className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-sky-400 resize-none"
+                  rows={4}
+                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400 resize-none"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-sky-500 hover:bg-sky-600 text-white"
+                className="w-full bg-teal-500 hover:bg-teal-600 text-white"
               >
-                <Send size={18} className="mr-2" />
+                <Send size={16} className="mr-2" />
                 {isSubmitting ? 'Sending...' : 'Send Message'}
               </Button>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </section>
   );
