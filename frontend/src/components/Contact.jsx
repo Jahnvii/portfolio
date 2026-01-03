@@ -38,28 +38,20 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-3xl font-bold text-white mb-3 text-center">
+    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-4xl font-bold text-white mb-4">
           Get In Touch
         </h2>
-        <p className="text-gray-400 text-center mb-8 text-sm">
+        <p className="text-gray-400 mb-12">
           Have a question or want to work together? Feel free to reach out.
         </p>
         
-        <div className="relative bg-gradient-to-br from-teal-500/10 to-cyan-500/10 border border-teal-500/20 backdrop-blur-sm rounded-lg p-6 overflow-hidden group">
-          {/* Background decoration */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
-          
-          <div className="relative">
-            <h3 className="text-white text-lg font-semibold mb-2">Send me a message</h3>
-            <p className="text-gray-400 text-sm mb-5">
-              Fill out the form below and I'll get back to you as soon as possible.
-            </p>
-            
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-1.5">
-                <label htmlFor="name" className="text-sm text-gray-300">
+        <div className="bg-gray-900/40 border border-gray-800 backdrop-blur-sm rounded-lg p-8">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-sm text-gray-300 font-medium">
                   Name *
                 </label>
                 <Input
@@ -70,12 +62,12 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400"
+                  className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-gray-600"
                 />
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="email" className="text-sm text-gray-300">
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm text-gray-300 font-medium">
                   Email *
                 </label>
                 <Input
@@ -86,52 +78,52 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400"
+                  className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-gray-600"
                 />
               </div>
+            </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="subject" className="text-sm text-gray-300">
-                  Subject *
-                </label>
-                <Input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  placeholder="What's this about?"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400"
-                />
-              </div>
+            <div className="space-y-2">
+              <label htmlFor="subject" className="text-sm text-gray-300 font-medium">
+                Subject *
+              </label>
+              <Input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="What's this about?"
+                value={formData.subject}
+                onChange={handleChange}
+                required
+                className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-gray-600"
+              />
+            </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="message" className="text-sm text-gray-300">
-                  Message *
-                </label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  placeholder="Your message..."
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={4}
-                  className="bg-gray-900/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-teal-400 resize-none"
-                />
-              </div>
+            <div className="space-y-2">
+              <label htmlFor="message" className="text-sm text-gray-300 font-medium">
+                Message *
+              </label>
+              <Textarea
+                id="message"
+                name="message"
+                placeholder="Your message..."
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={6}
+                className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-gray-600 resize-none"
+              />
+            </div>
 
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-teal-500 hover:bg-teal-600 text-white"
-              >
-                <Send size={16} className="mr-2" />
-                {isSubmitting ? 'Sending...' : 'Send Message'}
-              </Button>
-            </form>
-          </div>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="bg-white text-black hover:bg-gray-200"
+            >
+              <Send size={18} className="mr-2" />
+              {isSubmitting ? 'Sending...' : 'Send Message'}
+            </Button>
+          </form>
         </div>
       </div>
     </section>
