@@ -19,6 +19,21 @@ html {
     animation: fadeIn 0.8s ease-out forwards;
 }
 
+/* Hide scrollbar for horizontal scroll */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Smooth horizontal scrolling */
+.overflow-x-auto {
+    scroll-behavior: smooth;
+}
+
 /* Custom scrollbar for webkit browsers */
 ::-webkit-scrollbar {
     width: 10px;
